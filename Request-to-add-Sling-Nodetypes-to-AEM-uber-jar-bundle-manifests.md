@@ -11,7 +11,10 @@ The Sling Mocks unit testing library provides several [ResourceResolver mock typ
 
 The benefits for AEM developers in this regard would be 1) to allow testing of functionality which directly or indirectly depends on proprietary nodetypes like `cq:Page` and 2) to make it easier to test functionality which directly or indirectly depends on Sling nodetypes like `sling:Folder`, which may be provided by individual Sling bundles, but whose Java APIs are otherwise already included in the monolith uber-jar artifacts.
 
-2. *FileVault Package Validation*
+2. *Package validation using `oakpal-maven-plugin`*
+
+
+*Automated FileVault Package Validation*
 
 A filevault package may embed `nodetypes.cnd` files that will be registered upon package installation to support any nodetypes referenced by the content included in the package, but packages are not required to do so. For AEM content packages, the most common practice is not to include any such `cnd` files if the imported content requires only the nodetypes that are present in a fresh AEM repository. To validate such packages during a Maven execution currently requires pursuing one of two strategies: 
 
