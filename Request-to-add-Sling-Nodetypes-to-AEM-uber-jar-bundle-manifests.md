@@ -48,7 +48,32 @@ The benefits for AEM developers in this regard would be 1) to allow testing of f
 
 2. *Package validation using `oakpal-maven-plugin`*
 
-The `oakpal-maven-plugin` has adopted the Sling Mocks pattern for classpath nodetype discovery using the `Sling-Nodetypes` header as one of the available methods for providing JCR nodetypes to install prior to observing a package installation in a transient Oak repository (see [slingNodeTypes parameter](http://adamcin.net/oakpal/oakpal-maven-plugin/scan-mojo.html#slingNodeTypes)).
+Because OakPAL constructs an Oak repository from scratch to simulate the installation of a filevault-package artifact, it must be provided, in one way or another, all the necessary JCR nodetypes to enforce the same schema constraints that are enforced in the production platform. The `oakpal-maven-plugin` has adopted the Sling Mocks pattern for classpath nodetype discovery using the `Sling-Nodetypes` header as one of the available methods for providing JCR nodetypes to install prior to observing a package installation in a transient Oak repository (see [slingNodeTypes parameter](http://adamcin.net/oakpal/oakpal-maven-plugin/scan-mojo.html#slingNodeTypes)). This would be the easiest method by far for AEM developers who already list one of the uber-jars as a dependency in their bundle modules. A minimal plugin declaration in a `content-package` or `filevault-package` module would look something like this:
 
+```
+<plugin>
+  <groupId>net.adamcin.oakpal</groupId>
+  <artifactId>oakpal-maven-plugin</artifactId>
+  <version>1.1.6</version>
+  <dependencies>
+    <dependency>
+      <groupId>com.adobe.aem</groupId>
+      <artifactId>uber-jar</artifactId>
+      <version>6.4.0</version>
+      <classifier>apis</classifier>
+    </dependency>
+  </dependencies>
+  <configuration>
+    <slingNodeTypes>true</slingNodeTypes>
+  </configuration>
+  <executions>
+    <execution>
+      <goals>
+        <goal>scan</goal>
+      </goals>
+    </execution>
+  </executions>
+</plugin>
+```
 
 
