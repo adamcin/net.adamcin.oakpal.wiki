@@ -7,7 +7,8 @@ Even though the uber-jar artifacts are not intended for deployment in an AEM ser
 
 1. *Unit testing using Sling Mocks*
 
-The Sling Mocks unit testing library provides several [ResourceResolver mock types](https://sling.apache.org/documentation/development/sling-mock.html#choosing-resource-resolver-mock-type). Two of these types (`JCR_OAK` and `JCR_JACKRABBIT`) support JCR nodetype registration by scanning the classpath for Manifests which declare a `Sling-Nodetypes` header, even though the mocks do not require execution with an OSGi framework. 
+The Sling Mocks unit testing library provides several [ResourceResolver mock types](https://sling.apache.org/documentation/development/sling-mock.html#choosing-resource-resolver-mock-type). Two of these types (`JCR_OAK` and `JCR_JACKRABBIT`) support JCR nodetype registration by scanning the classpath for Manifests which declare a `Sling-Nodetypes` header, even though the mocks do not require execution within an OSGi framework. 
 
+The benefits for AEM developers in this regard would be 1) to allow testing of functionality which directly or indirectly depends on proprietary nodetypes like `cq:Page` and 2) to make it easier to test functionality which directly or indirectly depends on Sling nodetypes like `sling:Folder`, which may be provided by individual Sling bundles, but whose Java APIs are otherwise already included in the monolith uber-jar artifacts.
 
 2. *FileVault Package Validation*
