@@ -1,0 +1,1 @@
+AEM Developers working in Maven projects would benefit from having the full product CND embedded in the uber-jar artifacts released by Adobe. 
