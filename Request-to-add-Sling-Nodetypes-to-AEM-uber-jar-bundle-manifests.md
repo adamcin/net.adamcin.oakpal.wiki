@@ -1,7 +1,11 @@
+## TL;DR
+
 AEM Developers working in Maven projects would benefit from having the full product CND embedded in the uber-jar artifacts released by Adobe, linked by a `Sling-Nodetypes` header in each jar's MANIFEST.MF file.
 
-This is a convention established for the [Sling JCR Initial Content Loader](https://sling.apache.org/documentation/bundles/content-loading-jcr-contentloader.html#declared-node-type-registration)
-, so that bundles containing JCR content can avoid constraint violations without depending on the installation of additional artifacts over different channels, such as via filevault packages.
+## Background
+
+The `Sling-Nodetypes` header is a convention established for the [Sling JCR Content Loader](https://sling.apache.org/documentation/bundles/content-loading-jcr-contentloader.html#declared-node-type-registration)
+, so that bundles containing JCR content can avoid constraint violations when loading initial content without depending on the installation of additional artifacts over different channels, such as via filevault packages.
 
 Even though the uber-jar artifacts are not intended for deployment in an AEM server or other OSGi environment, there are two main use-cases to support adopting this convention regardless, both related to testing JCR-dependent functionality during AEM project builds. 
 
@@ -9,9 +13,15 @@ Even though the uber-jar artifacts are not intended for deployment in an AEM ser
 
 The Sling Mocks unit testing library provides several [ResourceResolver mock types](https://sling.apache.org/documentation/development/sling-mock.html#choosing-resource-resolver-mock-type). Two of these types (`JCR_OAK` and `JCR_JACKRABBIT`) support JCR nodetype registration by scanning the classpath for Manifests which declare a `Sling-Nodetypes` header, even though the mocks do not require execution within an OSGi framework. 
 
-The benefits for AEM developers in this regard would be 1) to allow testing of functionality which directly or indirectly depends on proprietary nodetypes like `cq:Page` and 2) to make it easier to test functionality which directly or indirectly depends on Sling nodetypes like `sling:Folder`, which may be provided by individual Sling bundles, but whose Java APIs are otherwise already included in the monolith uber-jar artifacts.
+The benefits for AEM developers in this regard would be 1) to allow testing of functionality which directly or indirectly depends on proprietary nodetypes like `cq:Page` and 2) to make it easier to test functionality which directly or indirectly depends on Sling nodetypes like `sling:Folder`, which may be provided by individual Sling bundles, but whose Java APIs are otherwise already included in whichever monolith `uber-jar` dependency is listed as a dependency on the `provided`- or `test`-scope classpath.
 
 2. *Package validation using `oakpal-maven-plugin`*
+
+The `oakpal-maven-plugin` has adopted the Sling Mocks pattern for classpath nodetype discovery using the `Sling-Nodetypes` header as one of the available methods for providing JCR nodetypes to install prior to observing a package installation in a transient Oak repository (see [slingNodeTypes parameter](http://adamcin.net/oakpal/oakpal-maven-plugin/scan-mojo.html#slingNodeTypes)).
+
+## What is Requested
+
+The 
 
 
 *Automated FileVault Package Validation*
