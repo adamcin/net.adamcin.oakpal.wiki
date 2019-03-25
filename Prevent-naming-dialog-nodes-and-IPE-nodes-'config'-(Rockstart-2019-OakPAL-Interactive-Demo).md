@@ -1,5 +1,7 @@
 It is easy for developers to miss this simple cause for inconsistent behavior for IPEs and dialogs, where developers and admin users see correct behavior, but authors and other non-admin users see incorrect behavior.
 
+This is actually documented as a [Known Limitation of the Rich Text editor](https://helpx.adobe.com/experience-manager/6-4/sites/administering/using/rich-text-editor.html#Knownlimitations), but it really applies to any nodes named `config` that contribute to the authoring UI.
+  
 This simple text component `cq:editConfig` demonstrates the issue when the child of `cq:inplaceEditing` is named `config`:
 
 ```xml
