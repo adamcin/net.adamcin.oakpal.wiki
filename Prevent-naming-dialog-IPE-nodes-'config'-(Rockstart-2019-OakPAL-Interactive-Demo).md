@@ -1,6 +1,6 @@
 It is easy for developers to miss this simple cause for inconsistent behavior for IPEs and dialogs, where developers and admin users see correct behavior, but authors and other non-admin users see incorrect behavior.
 
-This simple text component `cq:editConfig` demonstrates the issue when the cq:inplaceEditorConfig child is named `config`:
+This simple text component `cq:editConfig` demonstrates the issue when the child of `cq:inplaceEditing` is named `config`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -30,8 +30,9 @@ This simple text component `cq:editConfig` demonstrates the issue when the cq:in
     </cq:inplaceEditing>
 </jcr:root>
 ``` 
-When a developer uses the inplace editor mode for the component, he or she sees the desired minimal set of features in the toolbar.
+When a developer uses the in-place editor mode for the component, he or she sees the desired minimal set of features in the toolbar.
 
+When an author use the same component in in-place editing mode, he or she sees the DEFAULT set of features in the toolbar, because they are denied the read permission on the `config` node and its children by the OOTB ACE that protects OSGi configs.
  
 This simple script check will flag any descendants of `cq:Component` nodes that are named `config` to indicate that they should be renamed.
 
